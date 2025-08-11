@@ -1,7 +1,10 @@
-// Copyright 2025 Tencent
-// SPDX-License-Identifier: BSD-3-Clause
-
+#ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#define API_EXPORT EMSCRIPTEN_KEEPALIVE
+#else
+#define API_EXPORT __attribute__((visibility("default")))
+#endif
+
 #include <string>
 #include <sstream>
 #include <opencv2/opencv.hpp>
@@ -273,7 +276,7 @@ void PPOCR::recognize(const cv::Mat &bgr, Object &object)
     }
 }
 
-extern "C" EMSCRIPTEN_KEEPALIVE PPOCR *ppocr_create(const char *det_param_data, const unsigned char *det_bin_data, const char *rec_param_data, const unsigned char *rec_bin_data)
+extern "C" API_EXPORT PPOCR *ppocr_create(const char *det_param_data, const unsigned char *det_bin_data, const char *rec_param_data, const unsigned char *rec_bin_data)
 {
     PPOCR *ppocr = new PPOCR();
     if (ppocr->init(det_param_data, det_bin_data, rec_param_data, rec_bin_data) != 0)
@@ -284,13 +287,13 @@ extern "C" EMSCRIPTEN_KEEPALIVE PPOCR *ppocr_create(const char *det_param_data, 
     return ppocr;
 }
 
-extern "C" EMSCRIPTEN_KEEPALIVE void ppocr_destroy(PPOCR *ppocr)
+extern "C" API_EXPORT void ppocr_destroy(PPOCR *ppocr)
 {
     if (ppocr)
         delete ppocr;
 }
 
-extern "C" EMSCRIPTEN_KEEPALIVE const char *ppocr_detect(PPOCR *ppocr, unsigned char *img_data, int w, int h)
+extern "C" API_EXPORT const char *ppocr_detect(PPOCR *ppocr, unsigned char *img_data, int w, int h)
 {
     if (!ppocr)
     {
@@ -335,7 +338,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char *ppocr_detect(PPOCR *ppocr, unsigned 
     return result_c_str;
 }
 
-extern "C" EMSCRIPTEN_KEEPALIVE void ppocr_detect_free(void *ptr)
+extern "C" API_EXPORT void ppocr_detect_free(void *ptr)
 {
     delete[] (char *)ptr;
 }
