@@ -1,0 +1,7 @@
+ncnn
+opencv
+js/node_modules
+js/ppocr_sdk*
+js/package-lock.json
+js/*.png
+js/*.jpg
